@@ -55,3 +55,13 @@ jobs:
         FLYWAY_USER: testuser
         FLYWAY_PASSWORD: testpassword
       run: flyway migrate -locations=filesystem:sql/migrations
+
+    - name: Installing psql
+      run: sudo apt-get update; sudo apt-get install --yes --no-install-recommends postgresql-client
+
+    - name: Show Flyway history
+      env:
+        POSTGRES_USER: testuser
+        POSTGRES_PASSWORD: testpassword
+        POSTGRES_DB: testdb
+      run: PGPASSWORD=$POSTGRES_PASSWORD psql -h localhost -d $POSTGRES_DB -U $POSTGRES_USER  -c "SELECT * FROM flyway_schema_history"
