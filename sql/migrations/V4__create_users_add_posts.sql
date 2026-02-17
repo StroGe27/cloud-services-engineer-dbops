@@ -1,6 +1,6 @@
 WITH u_ids AS (
     INSERT INTO users (name)
-    VALUES ('user_1') ('user_2')
+    VALUES ('user_1'), ('user_2')
     RETURNING id
 )
 
